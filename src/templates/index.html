@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Previsão de Acidentes</title>
+
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #f5f5f5;
+
+            margin: 0;
+
+            padding: 30px;
+
+        }
+
+
+        .container {
+
+            max-width: 600px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-top: 15px;
+
+            font-weight: bold;
+
+        }
+
+
+        select,
+        input {
+
+            width: 100%;
+
+            padding: 10px;
+
+            margin-top: 5px;
+
+            border-radius: 6px;
+
+            border: 1px solid #ccc;
+
+        }
+
+
+        button {
+
+            width: 100%;
+
+            margin-top: 25px;
+
+            padding: 12px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #333;
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+        }
+
+
+        button:hover {
+
+            opacity: 0.8;
+
+        }
+
+
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+Previsão de Gravidade do Acidente
+</h1>
+
+
+
+<form action="/prever" method="POST">
+
+
+
+<label>
+Período do Dia
+</label>
+
+
+<select name="fase_dia">
+
+
+<option value="Plena Noite">
+Plena Noite
+</option>
+
+
+<option value="Pleno Dia">
+Pleno Dia
+</option>
+
+
+<option value="Amanhecer">
+Amanhecer
+</option>
+
+
+<option value="Anoitecer">
+Anoitecer
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+Condição Meteorológica
+</label>
+
+
+<select name="condicao_metereologica">
+
+
+<option value="Chuva">
+Chuva
+</option>
+
+
+<option value="Céu Claro">
+Céu Claro
+</option>
+
+
+<option value="Nublado">
+Nublado
+</option>
+
+
+<option value="Nevoeiro">
+Nevoeiro
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+Tipo de Pista
+</label>
+
+
+<select name="tipo_pista">
+
+
+<option value="Dupla">
+Dupla
+</option>
+
+
+<option value="Simples">
+Simples
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+Traçado da Via
+</label>
+
+
+<select name="tracado_via">
+
+
+<option value="Reta">
+Reta
+</option>
+
+
+<option value="Curva">
+Curva
+</option>
+
+
+<option value="Interseção">
+Interseção
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+Uso do Solo
+</label>
+
+
+<select name="uso_solo">
+
+
+<option value="Sim">
+Sim
+</option>
+
+
+<option value="Não">
+Não
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+Quantidade de Veículos
+</label>
+
+
+<input
+
+type="number"
+
+name="veiculos"
+
+min="1"
+
+value="1"
+
+required
+
+>
+
+
+
+
+
+<label>
+Estado (UF)
+</label>
+
+
+<select 
+id="uf"
+name="uf"
+onchange="atualizarBR()"
+>
+
+
+<option value="PR">
+PR
+</option>
+
+
+<option value="SC">
+SC
+</option>
+
+
+<option value="SP">
+SP
+</option>
+
+
+<option value="MG">
+MG
+</option>
+
+
+<option value="RJ">
+RJ
+</option>
+
+
+</select>
+
+
+
+
+
+<label>
+BR
+</label>
+
+
+<select id="br" name="br">
+
+</select>
+
+
+
+
+
+<button type="submit">
+
+Prever
+
+</button>
+
+
+
+</form>
+
+
+</div>
+
+<script>
+
+
+const brsPorEstado = {{ brs_por_estado | tojson }};
+
+
+
+function atualizarBR(){
+
+
+    let uf = document.getElementById("uf").value;
+
+
+    let campoBR = document.getElementById("br");
+
+
+    campoBR.innerHTML = "";
+
+
+
+    brsPorEstado[uf].forEach(function(br){
+
+
+        let opcao = document.createElement("option");
+
+
+        opcao.value = br;
+
+
+        opcao.text =
+        "BR-" + br;
+
+
+
+        campoBR.appendChild(opcao);
+
+
+
+    });
+
+
+
+}
+
+
+// carregar BR inicial
+
+atualizarBR();
+
+
+
+</script>
+
+</body>
+
+
+</html>

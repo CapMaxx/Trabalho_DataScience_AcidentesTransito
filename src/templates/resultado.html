@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Resultado da Previsão</title>
+
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            text-align: center;
+
+            margin-top: 50px;
+
+        }
+
+
+        .resultado {
+
+            font-size: 28px;
+
+            margin: 20px;
+
+            font-weight: bold;
+
+        }
+
+
+        .grave {
+
+            color: #b30000;
+
+        }
+
+
+        .leve {
+
+            color: #006600;
+
+        }
+
+
+        .barra-container {
+
+            width: 60%;
+
+            margin: 20px auto;
+
+            text-align: left;
+
+        }
+
+
+        .barra {
+
+            height: 30px;
+
+            background-color: #ddd;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .grave-barra {
+
+            height: 100%;
+
+            background-color: #d9534f;
+
+            text-align: right;
+
+            color: white;
+
+            padding-right: 10px;
+
+            line-height: 30px;
+
+        }
+
+
+        .leve-barra {
+
+            height: 100%;
+
+            background-color: #5cb85c;
+
+            text-align: right;
+
+            color: white;
+
+            padding-right: 10px;
+
+            line-height: 30px;
+
+        }
+
+
+        button {
+
+            margin-top: 30px;
+
+            padding: 12px 25px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            border-radius: 8px;
+
+            border: none;
+
+            background-color: #333;
+
+            color: white;
+
+        }
+
+
+        button:hover {
+
+            opacity: 0.8;
+
+        }
+
+
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+<h1>
+Resultado da previsão
+</h1>
+
+
+
+<div class="resultado">
+
+
+{% if resultado == "Risco Grave" %}
+
+
+    <div class="grave">
+
+        ⚠️ Alto risco de gravidade
+
+    </div>
+
+
+{% else %}
+
+
+    <div class="leve">
+
+        ✅ Baixo risco de gravidade
+
+    </div>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+<h2>
+Probabilidades:
+</h2>
+
+
+
+<div class="barra-container">
+
+
+<p>
+Risco Grave:
+{{ probabilidades["1"] }}%
+</p>
+
+
+<div class="barra">
+
+    <div class="grave-barra"
+    
+    style="width: {{ probabilidades['1'] }}%;">
+
+        {{ probabilidades["1"] }}%
+
+    </div>
+
+</div>
+
+
+
+
+<p>
+Risco Leve:
+{{ probabilidades["0"] }}%
+</p>
+
+
+<div class="barra">
+
+    <div class="leve-barra"
+    
+    style="width: {{ probabilidades['0'] }}%;">
+
+        {{ probabilidades["0"] }}%
+
+    </div>
+
+</div>
+
+
+
+</div>
+
+
+
+
+<button onclick="window.location.href='/'">
+
+    🔄 Fazer nova previsão
+
+</button>
+
+
+
+</body>
+
+
+</html>
